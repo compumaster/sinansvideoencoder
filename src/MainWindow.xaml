@@ -1,0 +1,75 @@
+<Window x:Class="SinansVideoEncoder.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Sinan’s Video Encoder" AutomationProperties.Name="Sinan’s Video Encoder" Width="1080" Height="760" MinWidth="720" MinHeight="590"
+ WindowStartupLocation="CenterScreen" Background="#F1F4F8" Foreground="#152239" FontFamily="Segoe UI" FontSize="14">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Padding" Value="12,6"/><Setter Property="Margin" Value="0,0,8,0"/><Setter Property="Cursor" Value="Hand"/>
+  </Style>
+ </Window.Resources>
+ <Grid Margin="24">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="1*"/>
+   <RowDefinition Height="Auto"/><RowDefinition Height="1*"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <DockPanel Margin="0,0,0,16">
+   <CheckBox x:Name="DeleteOriginal" DockPanel.Dock="Right" Content="Delete original" Click="ToggleDelete" VerticalAlignment="Center"
+             ToolTip="Permanently remove eligible source files only after the new copy passes verification."/>
+   <StackPanel>
+    <TextBlock Text="Sinan’s Video Encoder" FontSize="30" FontWeight="Bold"/>
+    <TextBlock Text="Drop videos on a preset. Verified copies are saved beside their sources." Margin="0,4,0,0" Foreground="#43546C" TextWrapping="Wrap"/>
+   </StackPanel>
+  </DockPanel>
+  <DockPanel Grid.Row="1" Margin="0,0,0,8">
+   <Button DockPanel.Dock="Right" Content="Add preset" Click="AddPreset" Margin="0"/>
+   <TextBlock Text="Drop zones" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+  </DockPanel>
+  <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Margin="0,0,0,12">
+   <ItemsControl ItemsSource="{Binding Presets}">
+    <ItemsControl.ItemsPanel><ItemsPanelTemplate><WrapPanel/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+    <ItemsControl.ItemTemplate><DataTemplate>
+     <Border Width="232" Margin="0,0,10,10" CornerRadius="8" BorderThickness="1" BorderBrush="#7995BD" Background="#FFFFFF" Padding="12"
+             AllowDrop="True" DragOver="ZoneDragOver" Drop="ZoneDrop">
+      <Grid>
+       <Grid.RowDefinitions><RowDefinition/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+       <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold" FontSize="15"/>
+       <TextBlock Grid.Row="1" Text="{Binding Detail}" Foreground="#43546C" Margin="0,3,0,8"/>
+       <StackPanel Grid.Row="2" Orientation="Horizontal">
+        <Button Content="Add files…" Tag="{Binding}" Click="PickFiles" Padding="8,3" AutomationProperties.Name="{Binding Name, StringFormat=Add files to {0}}"/>
+        <Button Content="Edit" Tag="{Binding}" Click="EditPreset" Padding="8,3" AutomationProperties.Name="{Binding Name, StringFormat=Edit preset {0}}"/>
+       </StackPanel>
+      </Grid>
+     </Border>
+    </DataTemplate></ItemsControl.ItemTemplate>
+   </ItemsControl>
+  </ScrollViewer>
+  <DockPanel Grid.Row="3" Margin="0,0,0,8">
+   <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+    <Button x:Name="PauseButton" Content="Pause after current" Click="TogglePause"/>
+    <Button Content="Cancel selected" Click="CancelJob"/>
+    <Button Content="Retry selected" Click="RetryJob"/>
+    <Button Content="Open folder" Click="OpenFolder"/>
+    <Button Content="Clear finished" Click="ClearFinished" Margin="0"/>
+   </StackPanel>
+   <TextBlock Text="Queue" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"/>
+  </DockPanel>
+  <DataGrid Grid.Row="4" x:Name="QueueGrid" ItemsSource="{Binding Jobs}" AutoGenerateColumns="False" CanUserAddRows="False"
+            CanUserDeleteRows="False" IsReadOnly="True" SelectionMode="Single" HeadersVisibility="Column" RowHeaderWidth="0" GridLinesVisibility="Horizontal">
+   <DataGrid.Columns>
+    <DataGridTextColumn Header="File" Binding="{Binding FileName}" Width="2*"/>
+    <DataGridTextColumn Header="Preset" Binding="{Binding Preset.Detail}" Width="2*"/>
+    <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="82"/>
+    <DataGridTemplateColumn Header="Progress" Width="108"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+     <Grid Margin="4,2"><ProgressBar Minimum="0" Maximum="100" Value="{Binding Progress, Mode=OneWay}"/>
+      <TextBlock Text="{Binding Progress, StringFormat={}{0:0}%}" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="12"/>
+     </Grid>
+    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+    <DataGridTemplateColumn Header="Details" Width="3*"><DataGridTemplateColumn.CellTemplate><DataTemplate>
+     <TextBlock Text="{Binding Detail}" ToolTip="{Binding Detail}" TextTrimming="CharacterEllipsis" Margin="4,0" VerticalAlignment="Center"/>
+    </DataTemplate></DataGridTemplateColumn.CellTemplate></DataGridTemplateColumn>
+   </DataGrid.Columns>
+  </DataGrid>
+  <TextBlock x:Name="StatusText" Grid.Row="5" Margin="0,10,0,0" Foreground="#43546C" TextWrapping="Wrap"/>
+ </Grid>
+</Window>

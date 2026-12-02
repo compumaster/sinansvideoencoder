@@ -1,0 +1,18 @@
+# Build and packaging output
+**/bin/
+**/obj/
+/.vs/
+/dist/
+*.exe
+*.dll
+*.pdb
+*.msi
+*.zip
+
+# Local installation and private queue, logs, and motion files
+/data/
+/tools/ffmpeg/
+*.log
+*.trf
+*.user
+*.suo
